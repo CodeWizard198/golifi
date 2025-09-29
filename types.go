@@ -95,10 +95,12 @@ type IncludedStep struct {
 
 // TransactionRequest represents an ethers.js TransactionRequest
 type TransactionRequest struct {
+	ChainId  int64  `json:"chainId,omitempty"`
 	To       string `json:"to,omitempty"`
 	From     string `json:"from,omitempty"`
 	Data     string `json:"data,omitempty"`
 	Value    string `json:"value,omitempty"`
+	GasPrice string `json:"gasPrice,omitempty"`
 	GasLimit string `json:"gasLimit,omitempty"`
 }
 
