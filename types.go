@@ -57,7 +57,7 @@ type Estimate struct {
 	ApprovalAddress   string      `json:"approvalAddress"`
 	FeeCosts          []FeeCost   `json:"feeCosts,omitempty"`
 	GasCosts          []GasCost   `json:"gasCosts,omitempty"`
-	ExecutionDuration int         `json:"executionDuration"`
+	ExecutionDuration float64     `json:"executionDuration"`
 	Data              interface{} `json:"data,omitempty"`
 }
 

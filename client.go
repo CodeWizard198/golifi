@@ -3,6 +3,7 @@ package golifi
 import (
 	"encoding/json"
 	"fmt"
+	"io"
 	"net/http"
 	"net/url"
 	"strings"
@@ -60,6 +61,8 @@ func (c *LifiClient) doRequest(method, path string, params url.Values, body inte
 	defer resp.Body.Close()
 
 	if resp.StatusCode != http.StatusOK {
+		body, _ := io.ReadAll(resp.Body)
+		fmt.Println(string(body))
 		return fmt.Errorf("API request failed with status %d", resp.StatusCode)
 	}
 
