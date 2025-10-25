@@ -19,17 +19,38 @@ func TestNewClient(t *testing.T) {
 func TestAdvancedRouter(t *testing.T) {
 	client := golifi.NewLifiClient("https://li.quest", "")
 	resp, err := client.GetAdvancedRoutes(&golifi.RoutesRequest{
-		FromChainID: 1,
-		FromAmount: "1000000000000000",
+		FromChainID:      1,
+		FromAmount:       "1000000000000000",
 		FromTokenAddress: "0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
-		ToChainID: 56,
-		ToTokenAddress: "0x55d398326f99059ff775485246999027b3197955",
+		ToChainID:        56,
+		ToTokenAddress:   "0x55d398326f99059ff775485246999027b3197955",
 		Options: golifi.RouteOptions{
 			Order: "FASTEST",
 		},
 	})
 	if err != nil {
 		t.Log(err)
+		return
+	}
+	t.Log(resp)
+}
+
+func TestQuote(t *testing.T) {
+	client := golifi.NewLifiClient("https://li.quest", "")
+	resp, err := client.GetQuote(&golifi.QuoteRequest{
+		FromChain:   "1",
+		FromAmount:  "1000000000000000",
+		FromToken:   "0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+		ToChain:     "56",
+		ToToken:     "0x55d398326f99059ff775485246999027b3197955",
+		Order:       "FASTEST",
+		FromAddress: "",
+		ToAddress:   "",
+		Fee:         0.85,
+		Integrator: "",
+	})
+	if err != nil {
+		t.Error(err)
 		return
 	}
 	t.Log(resp)

@@ -1,6 +1,7 @@
 package golifi
 
 import (
+	"bytes"
 	"encoding/json"
 	"fmt"
 	"io"
@@ -32,13 +33,13 @@ func (c *LifiClient) doRequest(method, path string, params url.Values, body inte
 		fullURL += "?" + params.Encode()
 	}
 
-	var reqBody *strings.Reader
+	var reqBody io.Reader
 	if body != nil && method == "POST" {
 		jsonBody, err := json.Marshal(body)
 		if err != nil {
 			return err
 		}
-		reqBody = strings.NewReader(string(jsonBody))
+		reqBody = bytes.NewReader(jsonBody)
 	}
 
 	req, err := http.NewRequest(method, fullURL, reqBody)
