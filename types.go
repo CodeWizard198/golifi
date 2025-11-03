@@ -48,17 +48,17 @@ type GasCost struct {
 
 // Estimate represents an estimate for the transfer
 type Estimate struct {
-	Tool              string      `json:"tool"`
-	FromAmount        string      `json:"fromAmount"`
-	FromAmountUSD     string      `json:"fromAmountUSD,omitempty"`
-	ToAmount          string      `json:"toAmount"`
-	ToAmountMin       string      `json:"toAmountMin"`
-	ToAmountUSD       string      `json:"toAmountUSD,omitempty"`
-	ApprovalAddress   string      `json:"approvalAddress"`
-	FeeCosts          []FeeCost   `json:"feeCosts,omitempty"`
-	GasCosts          []GasCost   `json:"gasCosts,omitempty"`
-	ExecutionDuration float64     `json:"executionDuration"`
-	Data              interface{} `json:"data,omitempty"`
+	Tool              string    `json:"tool"`
+	FromAmount        string    `json:"fromAmount"`
+	FromAmountUSD     string    `json:"fromAmountUSD,omitempty"`
+	ToAmount          string    `json:"toAmount"`
+	ToAmountMin       string    `json:"toAmountMin"`
+	ToAmountUSD       string    `json:"toAmountUSD,omitempty"`
+	ApprovalAddress   string    `json:"approvalAddress"`
+	FeeCosts          []FeeCost `json:"feeCosts,omitempty"`
+	GasCosts          []GasCost `json:"gasCosts,omitempty"`
+	ExecutionDuration float64   `json:"executionDuration"`
+	Data              any       `json:"data,omitempty"`
 }
 
 // Step represents one step of a Route
@@ -72,7 +72,7 @@ type Step struct {
 	Integrator         string              `json:"integrator,omitempty"`
 	IncludedSteps      []IncludedStep      `json:"includedSteps,omitempty"`
 	Referrer           string              `json:"referrer,omitempty"`
-	Execution          interface{}         `json:"execution,omitempty"`
+	Execution          any                 `json:"execution,omitempty"`
 	TransactionRequest *TransactionRequest `json:"transactionRequest,omitempty"`
 }
 
@@ -106,11 +106,11 @@ type TransactionRequest struct {
 
 // ToolError represents an error from a tool
 type ToolError struct {
-	ErrorType string `json:"errorType"`
-	Code      string `json:"code"`
-	Action    Action `json:"action,omitempty"`
-	Tool      string `json:"tool"`
-	Message   string `json:"message"`
+	ErrorType string  `json:"errorType"`
+	Code      string  `json:"code"`
+	Action    *Action `json:"action,omitempty"`
+	Tool      string  `json:"tool"`
+	Message   string  `json:"message"`
 }
 
 // AllowDenyPrefer defines allowed, denied, and preferred tools
@@ -122,28 +122,28 @@ type AllowDenyPrefer struct {
 
 // RouteOptions optional settings for the route
 type RouteOptions struct {
-	Insurance                bool            `json:"insurance,omitempty"`
-	Integrator               string          `json:"integrator,omitempty"`
-	Slippage                 float64         `json:"slippage,omitempty"`
-	Bridges                  AllowDenyPrefer `json:"bridges,omitempty"`
-	Exchanges                AllowDenyPrefer `json:"exchanges,omitempty"`
-	Order                    string          `json:"order,omitempty"`
-	AllowSwitchChain         bool            `json:"allowSwitchChain,omitempty"`
-	AllowDestinationCall     bool            `json:"allowDestinationCall,omitempty"`
-	Referrer                 string          `json:"referrer,omitempty"`
-	Fee                      float64         `json:"fee,omitempty"`
-	MaxPriceImpact           float64         `json:"maxPriceImpact,omitempty"`
-	SwapStepTimingStrategies []interface{}   `json:"swapStepTimingStrategies,omitempty"`
+	Insurance                bool             `json:"insurance,omitempty"`
+	Integrator               string           `json:"integrator,omitempty"`
+	Slippage                 float64          `json:"slippage,omitempty"`
+	Bridges                  *AllowDenyPrefer `json:"bridges,omitempty"`
+	Exchanges                *AllowDenyPrefer `json:"exchanges,omitempty"`
+	Order                    string           `json:"order,omitempty"`
+	AllowSwitchChain         bool             `json:"allowSwitchChain,omitempty"`
+	AllowDestinationCall     bool             `json:"allowDestinationCall,omitempty"`
+	Referrer                 string           `json:"referrer,omitempty"`
+	Fee                      float64          `json:"fee,omitempty"`
+	MaxPriceImpact           float64          `json:"maxPriceImpact,omitempty"`
+	SwapStepTimingStrategies []any            `json:"swapStepTimingStrategies,omitempty"`
 }
 
 // Route represents a route
 type Route struct {
 	ID                  string `json:"id"`
-	FromChainID         int    `json:"fromChainId"`
+	FromChainID         int64  `json:"fromChainId"`
 	FromAmountUSD       string `json:"fromAmountUSD"`
 	FromAmount          string `json:"fromAmount"`
 	FromToken           Token  `json:"fromToken"`
-	ToChainID           int    `json:"toChainId"`
+	ToChainID           int64  `json:"toChainId"`
 	ToAmountUSD         string `json:"toAmountUSD"`
 	ToAmount            string `json:"toAmount"`
 	ToAmountMin         string `json:"toAmountMin"`
@@ -157,14 +157,14 @@ type Route struct {
 
 // RoutesRequest represents the request for routes
 type RoutesRequest struct {
-	FromChainID      int          `json:"fromChainId"`
-	FromAmount       string       `json:"fromAmount"`
-	FromTokenAddress string       `json:"fromTokenAddress"`
-	ToChainID        int          `json:"toChainId"`
-	ToTokenAddress   string       `json:"toTokenAddress"`
-	FromAddress      string       `json:"fromAddress,omitempty"`
-	ToAddress        string       `json:"toAddress,omitempty"`
-	Options          RouteOptions `json:"options,omitempty"`
+	FromChainID      int64         `json:"fromChainId"`
+	FromAmount       string        `json:"fromAmount"`
+	FromTokenAddress string        `json:"fromTokenAddress"`
+	ToChainID        int64         `json:"toChainId"`
+	ToTokenAddress   string        `json:"toTokenAddress"`
+	FromAddress      string        `json:"fromAddress,omitempty"`
+	ToAddress        string        `json:"toAddress,omitempty"`
+	Options          *RouteOptions `json:"options,omitempty"`
 }
 
 // RoutesResponse represents the response for routes

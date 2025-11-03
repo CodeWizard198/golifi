@@ -24,7 +24,7 @@ func TestAdvancedRouter(t *testing.T) {
 		FromTokenAddress: "0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
 		ToChainID:        56,
 		ToTokenAddress:   "0x55d398326f99059ff775485246999027b3197955",
-		Options: golifi.RouteOptions{
+		Options: &golifi.RouteOptions{
 			Order: "FASTEST",
 		},
 	})
@@ -47,7 +47,7 @@ func TestQuote(t *testing.T) {
 		FromAddress: "",
 		ToAddress:   "",
 		Fee:         0.85,
-		Integrator: "",
+		Integrator:  "",
 	})
 	if err != nil {
 		t.Error(err)
